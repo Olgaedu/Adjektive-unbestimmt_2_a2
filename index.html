@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anklick-Übung: Artikel & Adjektive (Texte 6–10)</title>
+  <style>
+    :root{
+      --bg:#f7f9fc;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --shadow: 0 10px 25px rgba(0,0,0,.06);
+      --ok:#16a34a;
+      --bad:#dc2626;
+      --chip:#f3f4f6;
+      --chipHover:#eef2ff;
+      --chipActive:#e0e7ff;
+      --ring:#a5b4fc;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 10% 0%, #eef2ff 0%, rgba(238,242,255,0) 60%),
+                  radial-gradient(900px 500px at 90% 10%, #ecfeff 0%, rgba(236,254,255,0) 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.45;
+      padding: 24px;
+    }
+
+    .wrap{max-width:980px;margin:0 auto;}
+
+    header{
+      display:flex; gap:16px; align-items:flex-start; justify-content:space-between;
+      margin-bottom:18px;
+    }
+
+    h1{font-size:22px;margin:0 0 6px 0;}
+    .sub{color:var(--muted); margin:0; max-width:62ch;}
+
+    .toolbar{
+      display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:flex-end;
+      margin-top:2px;
+    }
+
+    button{
+      appearance:none; border:1px solid var(--border); background:var(--card);
+      padding:10px 12px; border-radius:12px; cursor:pointer;
+      box-shadow: 0 1px 0 rgba(0,0,0,.02);
+      color:var(--text);
+      font-weight:600;
+    }
+    button:hover{border-color:#c7d2fe;}
+    button:active{transform:translateY(1px)}
+
+    .stats{
+      margin: 10px 0 18px;
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap:12px;
+    }
+    .stat{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      box-shadow: var(--shadow);
+      padding:12px 14px;
+    }
+    .stat .k{color:var(--muted); font-size:12px;}
+    .stat .v{font-size:20px; font-weight:800; margin-top:2px;}
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin: 14px 0;
+    }
+
+    .card h2{
+      margin:0 0 10px 0;
+      font-size:18px;
+    }
+
+    .instruction{
+      margin:0 0 14px 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .text{
+      font-size:16px;
+    }
+
+    .blank{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding: 3px 6px;
+      border-radius: 12px;
+      border: 1px dashed #d1d5db;
+      background: #fafafa;
+      margin: 2px 2px;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--chip);
+      cursor:pointer;
+      user-select:none;
+      font-weight:700;
+      font-size: 14px;
+      transition: background .15s ease, border-color .15s ease, transform .03s ease;
+      outline: none;
+    }
+    .chip:hover{ background: var(--chipHover); border-color:#c7d2fe; }
+    .chip:focus-visible{ box-shadow: 0 0 0 3px rgba(165,180,252,.55); border-color: var(--ring); }
+    .chip:active{ transform: translateY(1px); background: var(--chipActive); }
+
+    .chip.correct{
+      background: rgba(22,163,74,.12);
+      border-color: rgba(22,163,74,.55);
+      color: #0f6a2c;
+    }
+    .chip.wrong{
+      background: rgba(220,38,38,.12);
+      border-color: rgba(220,38,38,.55);
+      color: #8a1212;
+    }
+
+    .blank.locked{
+      border-style:solid;
+      border-color: rgba(22,163,74,.35);
+      background: rgba(22,163,74,.06);
+    }
+
+    .legend{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      margin-top:10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:999px;
+      padding: 6px 10px;
+    }
+    .dot{width:10px;height:10px;border-radius:999px;display:inline-block;}
+
+    .footer{
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align:center;
+    }
+
+    @media (max-width: 720px){
+      header{flex-direction:column;}
+      .toolbar{justify-content:flex-start;}
+      .stats{grid-template-columns: repeat(2, minmax(0,1fr));}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Anklick-Übung: Artikel &amp; Adjektive (Texte 6–10)</h1>
+        <p class="sub">Klicke in jeder Klammer jeweils <b>eine</b> Option an. Richtig wird <span style="color:var(--ok);font-weight:700;">grün</span>, falsch <span style="color:var(--bad);font-weight:700;">rot</span>. Wenn beide Felder (Artikel &amp; Adjektiv) richtig sind, wird die Klammer „fixiert“.</p>
+      </div>
+      <div class="toolbar">
+        <button id="btnReset" type="button">↻ Zurücksetzen</button>
+        <button id="btnShow" type="button">👀 Lösungen anzeigen</button>
+        <button id="btnHide" type="button" style="display:none;">🙈 Lösungen ausblenden</button>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Statistiken">
+      <div class="stat"><div class="k">Aufgaben gesamt</div><div class="v" id="stTotal">0</div></div>
+      <div class="stat"><div class="k">Vollständig &amp; richtig</div><div class="v" id="stSolved">0</div></div>
+      <div class="stat"><div class="k">Richtig geklickt</div><div class="v" id="stCorrect">0</div></div>
+      <div class="stat"><div class="k">Falsch geklickt</div><div class="v" id="stWrong">0</div></div>
+    </section>
+
+    <div id="app"></div>
+
+    <div class="footer">Tipp: Du kannst die Übung als einzelne HTML-Datei speichern und direkt im Browser öffnen.</div>
+  </div>
+
+  <script>
+    /**
+     * Datenmodell:
+     * - text: Titel + Sätze
+     * - blanks: Liste von Lücken, jede Lücke hat zwei Gruppen: article + adjective
+     *   Jede Gruppe: options[], answer
+     */
+
+    const DATA = [
+      {
+        title: "Text 6 – Ein Arbeitstag im Hotel",
+        lines: [
+          ["(", {kind:"article", options:["ein","eine"], answer:"eine"}, " / ", {kind:"adjective", options:["junge","jungen"], answer:"junge"}, ") ",
+           "Mitarbeiterin beginnt an ",
+           "(", {kind:"article", options:["einem","einer"], answer:"einem"}, " / ", {kind:"adjective", options:["frühen","frühe"], answer:"frühen"}, ") ",
+           "Morgen ihren Dienst."],
+          ["Sie steht an ",
+           "(", {kind:"article", options:["einem","einer"], answer:"einer"}, " / ", {kind:"adjective", options:["hellen","helle"], answer:"hellen"}, ") ",
+           "Rezeption in ",
+           "(", {kind:"article", options:["einem","ein"], answer:"einem"}, " / ", {kind:"adjective", options:["großen","große"], answer:"großen"}, ") ",
+           "Hotel."],
+          ["(", {kind:"article", options:["ein","eine"], answer:"ein"}, " / ", {kind:"adjective", options:["gestresster","gestresste"], answer:"gestresster"}, ") ",
+           "Manager spricht über ",
+           "(", {kind:"article", options:["ein","eine"], answer:"ein"}, " / ", {kind:"adjective", options:["wichtiges","wichtigen"], answer:"wichtiges"}, ") ",
+           "Meeting."],
+          ["(", {kind:"article", options:["ein","eine"], answer:"eine"}, " / ", {kind:"adjective", options:["erfahrene","erfahrenen"], answer:"eine" /* placeholder; fixed below */}, ")"],
+        ],
+        // We'll patch the one mistake: adjective answer should be "erfahrene", not "eine"
+        patches: [
+          { line: 3, itemIndex: 3, answer: "erfahrene" }
+        ],
+        rest: [
+          [" Kollegin zeigt ihr ",
+           "(", {kind:"article", options:["einen","ein"], answer:"einen"}, " / ", {kind:"adjective", options:["schweren","schwere"], answer:"schweren"}, ") ",
+           "Schlüssel."],
+          ["Am Ende ",
+           "(", {kind:"article", options:["eines","einem"], answer:"eines"}, " / ", {kind:"adjective", options:["langen","lange"], answer:"langen"}, ") ",
+           "Tages ist sie zufrieden."],
+        ]
+      },
+      {
+        title: "Text 7 – Eine spannende Reise",
+        lines: [
+          ["(", {kind:"article", options:["ein","eine"], answer:"eine"}, " / ", {kind:"adjective", options:["kleine","kleinen"], answer:"kleine"}, ") ",
+           "Gruppe plant ",
+           "(", {kind:"article", options:["ein","eine"], answer:"eine"}, " / ", {kind:"adjective", options:["lange","langen"], answer:"lange"}, ") ",
+           "Reise."],
+          ["Sie buchen ",
+           "(", {kind:"article", options:["einen","ein"], answer:"einen"}, " / ", {kind:"adjective", options:["günstigen","günstige"], answer:"günstigen"}, ") ",
+           "Flug in ",
+           "(", {kind:"article", options:["ein","einem"], answer:"ein"}, " / ", {kind:"adjective", options:["warmes","warmen"], answer:"warmes"}, ") ",
+           "Land."],
+          ["In ",
+           "(", {kind:"article", options:["einem","einer"], answer:"einem"}, " / ", {kind:"adjective", options:["alten","alter"], answer:"alten"}, ") ",
+           "Reisebüro bekommen sie ",
+           "(", {kind:"article", options:["einen","ein"], answer:"einen"}, " / ", {kind:"adjective", options:["guten","gute"], answer:"guten"}, ") ",
+           "Rat."],
+          ["Am ersten Tag besuchen sie ",
+           "(", {kind:"article", options:["einen","ein"], answer:"einen"}, " / ", {kind:"adjective", options:["schönen","schöne"], answer:"schönen"}, ") ",
+           "Strand."],
+          ["Dort sehen sie ",
+           "(", {kind:"article", options:["einen","ein"], answer:"einen"}, " / ", {kind:"adjective", options:["klaren","klare"], answer:"klaren"}, ") ",
+           "Himmel und ",
+           "(", {kind:"article", options:["ein","einen"], answer:"ein"}, " / ", {kind:"adjective", options:["blaues","blauen"], answer:"blaues"}, ") ",
+           "Meer."],
+        ]
+      },
+      {
+        title: "Text 8 – Ein ruhiger Tag zu Hause",
+        lines: [
+          ["An ",
+           "(", {kind:"article", options:["einem","einer"], answer:"einem"}, " / ", {kind:"adjective", options:["grauen","graue"], answer:"grauen"}, ") ",
+           "Morgen bleibt ",
+           "(", {kind:"article", options:["ein","einen"], answer:"ein"}, " / ", {kind:"adjective", options:["kranker","kranken"], answer:"kranker"}, ") ",
+           "Mann zu Hause."],
+          ["Er sitzt auf ",
+           "(", {kind:"article", options:["einem","einer"], answer:"einem"}, " / ", {kind:"adjective", options:["weichen","weiche"], answer:"weichen"}, ") ",
+           "Sofa mit ",
+           "(", {kind:"article", options:["einer","eine"], answer:"einer"}, " / ", {kind:"adjective", options:["dicken","dicke"], answer:"dicken"}, ") ",
+           "Decke."],
+          ["Auf ",
+           "(", {kind:"article", options:["einem","einer"], answer:"einem"}, " / ", {kind:"adjective", options:["kleinen","kleiner"], answer:"kleinen"}, ") ",
+           "Tisch steht ",
+           "(", {kind:"article", options:["ein","einen"], answer:"ein"}, " / ", {kind:"adjective", options:["heißer","heißen"], answer:"heißer"}, ") ",
+           "Tee."],
+          ["Im Wohnzimmer läuft ",
+           "(", {kind:"article", options:["ein","einen"], answer:"ein"}, " / ", {kind:"adjective", options:["spannender","spannende"], answer:"spannender"}, ") ",
+           "Film."],
+          ["Nach ",
+           "(", {kind:"article", options:["einer","eine"], answer:"einer"}, " / ", {kind:"adjective", options:["kurzen","kurze"], answer:"kurzen"}, ") ",
+           "Pause fühlt er sich besser."],
+        ]
+      },
+      {
+        title: "Text 9 – Eine große Feier",
+        lines: [
+          ["(", {kind:"article", options:["ein","eine"], answer:"eine"}, " / ", {kind:"adjective", options:["große","großen"], answer:"große"}, ") ",
+           "Familie plant ",
+           "(", {kind:"article", options:["ein","eine"], answer:"eine"}, " / ", {kind:"adjective", options:["besondere","besonderen"], answer:"besondere"}, ") ",
+           "Feier."],
+          ["In ",
+           "(", {kind:"article", options:["einem","einer"], answer:"einem"}, " / ", {kind:"adjective", options:["schönen","schöne"], answer:"schönen"}, ") ",
+           "Garten stellen sie ",
+           "(", {kind:"article", options:["einen","ein"], answer:"einen"}, " / ", {kind:"adjective", options:["langen","lange"], answer:"langen"}, ") ",
+           "Tisch auf."],
+          ["(", {kind:"article", options:["ein","eine"], answer:"eine"}, " / ", {kind:"adjective", options:["freundliche","freundlichen"], answer:"freundliche"}, ") ",
+           "Nachbarin bringt ",
+           "(", {kind:"article", options:["einen","ein"], answer:"einen"}, " / ", {kind:"adjective", options:["leckeren","leckere"], answer:"leckeren"}, ") ",
+           "Salat."],
+          ["(", {kind:"article", options:["ein","eine"], answer:"ein"}, " / ", {kind:"adjective", options:["stolzer","stolze"], answer:"stolzer"}, ") ",
+           "Großvater erzählt ",
+           "(", {kind:"article", options:["eine","einen"], answer:"eine"}, " / ", {kind:"adjective", options:["lustige","lustigen"], answer:"lustige"}, ") ",
+           "Geschichte."],
+          ["Am Ende wird es ",
+           "(", {kind:"article", options:["ein","einen"], answer:"ein"}, " / ", {kind:"adjective", options:["unvergesslicher","unvergessliche"], answer:"unvergesslicher"}, ") ",
+           "Abend."],
+        ]
+      },
+      {
+        title: "Text 10 – Ein Besuch im Museum",
+        lines: [
+          ["(", {kind:"article", options:["ein","eine"], answer:"eine"}, " / ", {kind:"adjective", options:["interessierte","interessierten"], answer:"interessierte"}, ") ",
+           "Gruppe besucht ",
+           "(", {kind:"article", options:["ein","eine"], answer:"ein"}, " / ", {kind:"adjective", options:["bekanntes","bekannten"], answer:"bekanntes"}, ") ",
+           "Museum."],
+          ["(", {kind:"article", options:["ein","eine"], answer:"ein"}, " / ", {kind:"adjective", options:["junger","jungen"], answer:"junger"}, ") ",
+           "Guide erklärt ",
+           "(", {kind:"article", options:["ein","eine"], answer:"ein"}, " / ", {kind:"adjective", options:["berühmtes","berühmten"], answer:"berühmtes"}, ") ",
+           "Bild."],
+          ["In ",
+           "(", {kind:"article", options:["einem","einer"], answer:"einem"}, " / ", {kind:"adjective", options:["großen","große"], answer:"großen"}, ") ",
+           "Saal hängt ",
+           "(", {kind:"article", options:["ein","einen"], answer:"ein"}, " / ", {kind:"adjective", options:["abstraktes","abstrakten"], answer:"abstraktes"}, ") ",
+           "Gemälde."],
+          ["(", {kind:"article", options:["ein","eine"], answer:"eine"}, " / ", {kind:"adjective", options:["ruhige","ruhigen"], answer:"ruhige"}, ") ",
+           "Besucherin macht ",
+           "(", {kind:"article", options:["ein","einen"], answer:"ein"}, " / ", {kind:"adjective", options:["schönes","schönen"], answer:"schönes"}, ") ",
+           "Foto."],
+          ["Nach ",
+           "(", {kind:"article", options:["einem","einer"], answer:"einem"}, " / ", {kind:"adjective", options:["langen","lange"], answer:"langen"}, ") ",
+           "Rundgang trinken sie ",
+           "(", {kind:"article", options:["einen","ein"], answer:"einen"}, " / ", {kind:"adjective", options:["heißen","heiße"], answer:"heißen"}, ") ",
+           "Kaffee."],
+        ]
+      }
+    ];
+
+    // Apply patches (e.g. one corrected answer)
+    for (const block of DATA){
+      if (!block.patches) continue;
+      for (const p of block.patches){
+        const item = block.lines[p.line][p.itemIndex];
+        if (item && typeof item === 'object') item.answer = p.answer;
+      }
+      delete block.patches;
+    }
+
+    // If a block has additional lines in `rest`, append them.
+    for (const block of DATA){
+      if (block.rest){
+        block.lines = block.lines.concat(block.rest);
+        delete block.rest;
+      }
+    }
+
+    // State and helpers
+    const state = {
+      correctClicks: 0,
+      wrongClicks: 0,
+      // selections[blankId] = { article: selectedOption, adjective: selectedOption }
+      selections: {},
+      // answers[blankId] = { article: answer, adjective: answer }
+      answers: {},
+      // blankMeta[blankId] = { locked:boolean }
+      blankMeta: {},
+      showSolutions: false,
+      totalBlanks: 0,
+    };
+
+    function el(tag, attrs = {}, ...children){
+      const node = document.createElement(tag);
+      for (const [k,v] of Object.entries(attrs)){
+        if (k === 'class') node.className = v;
+        else if (k === 'dataset') Object.assign(node.dataset, v);
+        else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+        else if (v === true) node.setAttribute(k, k);
+        else if (v !== false && v != null) node.setAttribute(k, v);
+      }
+      for (const c of children){
+        if (c == null) continue;
+        node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+      }
+      return node;
+    }
+
+    function updateStats(){
+      const total = state.totalBlanks;
+      let solved = 0;
+      for (const id of Object.keys(state.answers)){
+        const sel = state.selections[id] || {};
+        const ans = state.answers[id];
+        if (sel.article === ans.article && sel.adjective === ans.adjective) solved++;
+      }
+      document.getElementById('stTotal').textContent = String(total);
+      document.getElementById('stSolved').textContent = String(solved);
+      document.getElementById('stCorrect').textContent = String(state.correctClicks);
+      document.getElementById('stWrong').textContent = String(state.wrongClicks);
+    }
+
+    function blankIsSolved(id){
+      const sel = state.selections[id] || {};
+      const ans = state.answers[id];
+      return !!ans && sel.article === ans.article && sel.adjective === ans.adjective;
+    }
+
+    function render(){
+      const app = document.getElementById('app');
+      app.innerHTML = '';
+
+      let blankIdCounter = 0;
+      // Build cards
+      DATA.forEach((block, blockIdx) => {
+        const card = el('section', { class: 'card', 'aria-label': block.title });
+        card.appendChild(el('h2', {}, block.title));
+        card.appendChild(el('p', { class: 'instruction' }, 'In jeder Klammer: zuerst Artikel, dann Adjektiv anklicken.'));
+
+        const textWrap = el('div', { class: 'text' });
+
+        block.lines.forEach((lineParts) => {
+          const p = el('p');
+          lineParts.forEach((part) => {
+            if (typeof part === 'string'){
+              p.appendChild(document.createTextNode(part));
+              return;
+            }
+
+            // part is an object like {kind, options, answer}
+            // We treat every pair (article + adjective) inside parentheses as one blank.
+            // The data is arranged as: "(" article " / " adjective ")".
+            // So when we see an article object, we create a blank container and render both groups.
+          });
+
+          // Second pass: render with recognition of patterns
+          p.innerHTML = '';
+          for (let i=0; i<lineParts.length; i++){
+            const part = lineParts[i];
+            if (typeof part === 'string'){
+              p.appendChild(document.createTextNode(part));
+              continue;
+            }
+
+            if (part && typeof part === 'object' && part.kind === 'article'){
+              // Expect pattern: "(" article " / " adjective ")"
+              const open = lineParts[i-1];
+              const slash = lineParts[i+1];
+              const adj = lineParts[i+2];
+              const close = lineParts[i+3];
+
+              // Create a blank id
+              const blankId = `b${blockIdx}_${blankIdCounter++}`;
+              state.answers[blankId] = { article: part.answer, adjective: adj.answer };
+              state.selections[blankId] = state.selections[blankId] || { article: null, adjective: null };
+              state.blankMeta[blankId] = state.blankMeta[blankId] || { locked: false };
+
+              // render blank container
+              const blank = el('span', { class: 'blank', dataset:{ blankId } });
+
+              // article chips
+              const artGroup = el('span', { class:'group', 'aria-label':'Artikel' });
+              part.options.forEach(opt => {
+                artGroup.appendChild(makeChip(blankId, 'article', opt));
+              });
+
+              // adjective chips
+              const adjGroup = el('span', { class:'group', 'aria-label':'Adjektiv' });
+              adj.options.forEach(opt => {
+                adjGroup.appendChild(makeChip(blankId, 'adjective', opt));
+              });
+
+              blank.appendChild(artGroup);
+              blank.appendChild(adjGroup);
+
+              p.appendChild(blank);
+
+              // Skip ahead to after the adjective object + ")"
+              i += 3;
+              continue;
+            }
+
+            // If an adjective object appears unexpectedly, just ignore (shouldn't happen)
+          }
+
+          // Locked style
+          for (const blank of p.querySelectorAll('.blank')){
+            const id = blank.dataset.blankId;
+            if (state.blankMeta[id]?.locked) blank.classList.add('locked');
+          }
+
+          textWrap.appendChild(p);
+        });
+
+        const legend = el('div', { class:'legend' },
+          el('span', { class:'pill' }, el('span', { class:'dot', style:`background: rgba(22,163,74,.7)` }), 'richtig'),
+          el('span', { class:'pill' }, el('span', { class:'dot', style:`background: rgba(220,38,38,.7)` }), 'falsch'),
+          el('span', { class:'pill' }, 'Wenn beide richtig: Klammer wird fixiert')
+        );
+
+        card.appendChild(textWrap);
+        card.appendChild(legend);
+        app.appendChild(card);
+      });
+
+      state.totalBlanks = Object.keys(state.answers).length;
+      updateStats();
+
+      // Toggle buttons
+      const btnShow = document.getElementById('btnShow');
+      const btnHide = document.getElementById('btnHide');
+      btnShow.style.display = state.showSolutions ? 'none' : 'inline-block';
+      btnHide.style.display = state.showSolutions ? 'inline-block' : 'none';
+
+      // After rendering, if showSolutions enabled, mark correct chips
+      if (state.showSolutions){
+        showAllSolutions();
+      }
+    }
+
+    function makeChip(blankId, group, value){
+      const sel = state.selections[blankId] || {};
+      const ans = state.answers[blankId];
+      const locked = state.blankMeta[blankId]?.locked;
+
+      const chip = el('button', {
+        type:'button',
+        class: 'chip' + ((sel[group] === value) ? ' selected' : ''),
+        dataset: { blankId, group, value },
+        onClick: (e) => onChipClick(e.currentTarget)
+      }, value);
+
+      // Apply correctness color if selected
+      if (sel[group] === value){
+        if (value === ans[group]) chip.classList.add('correct');
+        else chip.classList.add('wrong');
+      }
+
+      // If locked and this chip isn't the correct selection, disable
+      if (locked){
+        chip.disabled = true;
+        chip.style.cursor = 'not-allowed';
+        chip.style.opacity = '0.75';
+      }
+
+      return chip;
+    }
+
+    function onChipClick(chip){
+      const { blankId, group, value } = chip.dataset;
+      if (state.blankMeta[blankId]?.locked) return;
+
+      // Update selection
+      const prev = state.selections[blankId]?.[group] || null;
+      state.selections[blankId] = state.selections[blankId] || { article:null, adjective:null };
+      state.selections[blankId][group] = value;
+
+      // Update click counters ONLY if selection changed
+      if (prev !== value){
+        const ans = state.answers[blankId][group];
+        if (value === ans) state.correctClicks++;
+        else state.wrongClicks++;
+      }
+
+      // If fully solved, lock the blank
+      if (blankIsSolved(blankId)){
+        state.blankMeta[blankId].locked = true;
+      }
+
+      // Re-render (simple, small page)
+      render();
+    }
+
+    function resetAll(){
+      state.correctClicks = 0;
+      state.wrongClicks = 0;
+      state.showSolutions = false;
+      for (const id of Object.keys(state.selections)){
+        state.selections[id] = { article:null, adjective:null };
+      }
+      for (const id of Object.keys(state.blankMeta)){
+        state.blankMeta[id].locked = false;
+      }
+      render();
+    }
+
+    function showAllSolutions(){
+      // Highlight correct options without locking anything new
+      const allChips = document.querySelectorAll('.chip');
+      allChips.forEach(ch => {
+        const { blankId, group, value } = ch.dataset;
+        const ans = state.answers[blankId]?.[group];
+        if (value === ans){
+          ch.classList.add('correct');
+          ch.style.borderStyle = 'solid';
+        }
+      });
+    }
+
+    function enableShowSolutions(){
+      state.showSolutions = true;
+      render();
+    }
+
+    function disableShowSolutions(){
+      state.showSolutions = false;
+      render();
+    }
+
+    // Wire up toolbar
+    document.getElementById('btnReset').addEventListener('click', resetAll);
+    document.getElementById('btnShow').addEventListener('click', enableShowSolutions);
+    document.getElementById('btnHide').addEventListener('click', disableShowSolutions);
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
